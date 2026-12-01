@@ -445,6 +445,15 @@ textarea.fm{min-height:120px;resize:vertical;line-height:1.7}
   color: var(--ink);
   white-space: pre-line;
 }
+
+.abt{overflow-x:auto;margin:6px -4px 0}
+.abt table{border-collapse:collapse;width:100%;min-width:640px;font-size:0.8125rem;line-height:1.65}
+.abt td,.abt th{border:1px solid var(--ln);padding:5px 7px;vertical-align:top}
+.abt th{background:var(--tint);text-align:left}
+.abt tr.s td{background:var(--tint);color:var(--ac);font-weight:700}
+.abt tr.c td{background:var(--hd2);color:#fff;font-weight:700;font-size:0.9rem}
+.abt tr.t td{background:var(--tint);font-weight:700}
+.abt td.n{text-align:center;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -453,7 +462,6 @@ textarea.fm{min-height:120px;resize:vertical;line-height:1.7}
   <p> </p>
 </header>
 <div id="app"></div>
-
 <script>
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1043,14 +1051,14 @@ const progLine = () => {
 function studyHome() {
   const q = ST.q || (ST.q = nextQ(ST.d));
   if (ST.m == "card") {
-    let h = `<div class="chips">${[["vithi", "ဝီထိ"], ["citta", "စိတ်"], ["cet", "စေတသိက်"], ["rupa", "ရုပ်"], ["basic", "အခြေခံ အုပ်စုများ"]].map(([k, n]) => `<button class="chip ${ST.d == k ? "on" : ""}" data-sd="${k}">${n}</button>`).join("")}</div>` +
+    let h = `<div class="chips">${[["citta", "စိတ်"], ["cet", "စေတသိက်"], ["vithi", "ဝီထိ"], ["rupa", "ရုပ်"], ["basic", "အခြေခံ အုပ်စုများ"]].map(([k, n]) => `<button class="chip ${ST.d == k ? "on" : ""}" data-sd="${k}">${n}</button>`).join("")}</div>` +
       `<div class="seg" style="margin:10px 0"><button data-sm="card" aria-pressed="true">ကျက်ရန်</button><button data-sm="quiz" aria-pressed="false">စမ်းဖြေရန်</button></div>` +
       `<div class="note">မှန်ကန်/မှတ်မိ ${bm(ST.s)} / ${bm(ST.t)}</div>${progLine()}`;
     h += `<button class="it" style="min-height:160px;text-align:center;padding:24px" data-sf="1"><b>${q.q}</b>${ST.f ? `<div class="note" style="margin-top:12px">အဖြေ</div><div style="font-weight:700;margin-top:4px">${q.a}</div>` : `<small style="margin-top:12px;display:block">နှိပ်၍ အဖြေကြည့်ပါ</small>`}</button>`;
     if (ST.f) h += `<div class="chips" style="justify-content:center;margin-top:10px"><button class="chip" data-sn="0">ပြန်ကျက်ရန်</button><button class="chip on" data-sn="1">မှတ်မိပြီ</button></div>`;
     return h;
   }
-  const topicLabel = { vithi: "ဝီထိ", citta: "စိတ်", cet: "စေတသိက်", rupa: "ရုပ်", basic: "အခြေခံ အုပ်စုများ" }[ST.d] || "";
+  const topicLabel = { citta: "စိတ်", cet: "စေတသိက်", rupa: "ရုပ်", vithi: "ဝီထိ", basic: "အခြေခံ အုပ်စုများ" }[ST.d] || "";
   if (!q.o) q.o = shf([q.a, ...shf(q.p.filter(x => x != q.a)).slice(0, 3)]);
   const dn = q.g !== undefined;
   return `<button class="back" data-b>‹ နောက်သို့</button>` +
@@ -2711,29 +2719,238 @@ const sysBar = () => `
     </div>
   </div>`;
 
+function tblHome() {
+  return `<div class="note">အဘိဓမ္မတ္ထသင်္ဂဟ အခန်း ၉ ခု အကျဉ်းချုပ် (ဘေးသို့ ပွတ်ဆွဲနိုင်သည်)</div><div class="abt"><table>
+<tr><th>အုပ်စု</th><th>အရေအတွက်</th><th>ဝေဒနာ / အသေးစိတ်</th><th>ဇော</th></tr>
+<tr class="c"><td colspan="4">၁။ စိတ္တသင်္ဂဟ (စိတ်)</td></tr>
+<tr class="s"><td colspan="4">စိတ် ၈၉ (ဈာန်ခွဲ ၁၂၁)</td></tr>
+<tr><td>လောဘမူ</td><td class="n">၈</td><td>သောမနဿ ၄၊ ဥပေက္ခာ ၄</td><td>အကုသိုလ်ဇော</td></tr>
+<tr><td>ဒေါသမူ</td><td class="n">၂</td><td>ဒေါမနဿ ၂</td><td>အကုသိုလ်ဇော</td></tr>
+<tr><td>မောဟမူ</td><td class="n">၂</td><td>ဥပေက္ခာ ၂</td><td>အကုသိုလ်ဇော</td></tr>
+<tr><td>အကုသိုလ်ဝိပါက်</td><td class="n">၇</td><td>ဒုက္ခ ၁၊ ဥပေက္ခာ ၆</td><td>မဖြစ်</td></tr>
+<tr><td>ကုသိုလ်ဝိပါက် အဟိတ်</td><td class="n">၈</td><td>သုခ ၁၊ သောမနဿ ၁၊ ဥပေက္ခာ ၆</td><td>မဖြစ်</td></tr>
+<tr><td>အဟိတ်ကြိယာ</td><td class="n">၃</td><td>သောမနဿ ၁၊ ဥပေက္ခာ ၂</td><td>ဟသိတုပ္ပါဒ် ၁ သာ</td></tr>
+<tr><td>ကာမသောဘဏ (ကုသိုလ်၈၊ ဝိပါက်၈၊ ကြိယာ၈)</td><td class="n">၂၄</td><td>သောမနဿ ၁၂၊ ဥပေက္ခာ ၁၂</td><td>ကုသိုလ် ၈ + ကြိယာ ၈</td></tr>
+<tr><td>ရူပါဝစရ (အသီးသီး ၅)</td><td class="n">၁၅</td><td>သောမနဿ ၁၂၊ ဥပေက္ခာ ၃</td><td>ကုသိုလ် ၅ + ကြိယာ ၅</td></tr>
+<tr><td>အရူပါဝစရ (အသီးသီး ၄)</td><td class="n">၁၂</td><td>ဥပေက္ခာ ၁၂</td><td>ကုသိုလ် ၄ + ကြိယာ ၄</td></tr>
+<tr><td>လောကုတ္တရာ (မဂ်၄၊ ဖိုလ်၄)</td><td class="n">၈ (၄၀)</td><td>၄၀ အလိုက် သောမနဿ ၃၂၊ ဥပေက္ခာ ၈</td><td>၈</td></tr>
+<tr class="t"><td>စုစုပေါင်း</td><td class="n">၈၉</td><td>ကာမ ၅၄ + ၁၅ + ၁၂ + ၈</td><td>၅၅ (ဇော ၈၇ ကို ဈာန်ခွဲ)</td></tr>
+<tr><td>ဇာတိ</td><td class="n">၄</td><td colspan="2">ကုသိုလ်၊ အကုသိုလ်၊ ဝိပါက်၊ ကြိယာ</td></tr>
+<tr class="c"><td colspan="4">၂။ စေတသိကသင်္ဂဟ (စေတသိက်)</td></tr>
+<tr class="s"><td colspan="4">စေတသိက် ၅၂ ပါး — အမည်နှင့် ယှဉ်သောစိတ် (စိတ်ရေ = စိတ် ၁၂၁ အလိုက်)</td></tr>
+<tr class="s"><td colspan="4">အညသမာန ၁၃ — သဗ္ဗစိတ္တသာဓာရဏ ၇</td></tr>
+<tr><td>ဖဿ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr><td>ဝေဒနာ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr><td>သညာ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr><td>စေတနာ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr><td>ဧကဂ္ဂတာ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr><td>ဇီဝိတိန္ဒြေ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr><td>မနသိကာရ</td><td class="n">၁၂၁</td><td colspan="2">စိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၈၉)</td></tr>
+<tr class="s"><td colspan="4">အညသမာန ၁၃ — ပကိဏ္ဏက ၆</td></tr>
+<tr><td>ဝိတက်</td><td class="n">၅၅</td><td colspan="2">ကာမစိတ် (ပဉ္စဝိညာဏ် ၁၀ မပါ) ၄၄ + ရူပ ပထမဈာန် ၃ + လောကုတ္တရာ ပထမဈာန် ၈</td></tr>
+<tr><td>ဝိစာရ</td><td class="n">၆၆</td><td colspan="2">ဝိတက်ယှဉ် ၅၅ + ဒုတိယဈာန် (ရူပ ၃ + လောကုတ္တရာ ၈)</td></tr>
+<tr><td>အဓိမောက္ခ</td><td class="n">၁၁၀</td><td colspan="2">ပဉ္စဝိညာဏ် ၁၀ နှင့် ဝိစိကိစ္ဆာယှဉ် ၁ မှ လွဲ၍ အားလုံး</td></tr>
+<tr><td>ဝီရိယ</td><td class="n">၁၀၅</td><td colspan="2">ပဉ္စဝိညာဏ် ၁၀၊ သမ္ပဋိစ္ဆိုင် ၂၊ သန္တီရဏ ၃၊ ပဉ္စဒ္ဒါရာဝဇ္ဇန်း ၁ မှ လွဲ၍ အားလုံး</td></tr>
+<tr><td>ပီတိ</td><td class="n">၅၁</td><td colspan="2">သောမနဿစိတ် ၆၂ ထဲက စတုတ္ထဈာန် ၁၁ (ရူပ ၃ + လောကုတ္တရာ ၈) မှ လွဲ၍</td></tr>
+<tr><td>ဆန္ဒ</td><td class="n">၁၀၁</td><td colspan="2">လောဘမူ ၈၊ ဒေါသမူ ၂၊ သောဘဏ ၉၁</td></tr>
+<tr class="s"><td colspan="4">အကုသိုလ် ၁၄</td></tr>
+<tr><td>မောဟ</td><td class="n">၁၂</td><td colspan="2">အကုသိုလ်စိတ် ၁၂ အားလုံးနှင့် ယှဉ်</td></tr>
+<tr><td>အဟိရိက</td><td class="n">၁၂</td><td colspan="2">အကုသိုလ်စိတ် ၁၂ အားလုံးနှင့် ယှဉ်</td></tr>
+<tr><td>အနောတ္တပ္ပ</td><td class="n">၁၂</td><td colspan="2">အကုသိုလ်စိတ် ၁၂ အားလုံးနှင့် ယှဉ်</td></tr>
+<tr><td>ဥဒ္ဓစ္စ</td><td class="n">၁၂</td><td colspan="2">အကုသိုလ်စိတ် ၁၂ အားလုံးနှင့် ယှဉ်</td></tr>
+<tr><td>လောဘ</td><td class="n">၈</td><td colspan="2">လောဘမူ ၈</td></tr>
+<tr><td>ဒိဋ္ဌိ</td><td class="n">၄</td><td colspan="2">ဒိဋ္ဌိဂတသမ္ပယုတ် လောဘမူ ၄</td></tr>
+<tr><td>မာန</td><td class="n">၄</td><td colspan="2">ဒိဋ္ဌိဂတဝိပ္ပယုတ် လောဘမူ ၄ (တစ်ခါတစ်ရံ)</td></tr>
+<tr><td>ဒေါသ</td><td class="n">၂</td><td colspan="2">ဒေါသမူ ၂</td></tr>
+<tr><td>ဣဿာ</td><td class="n">၂</td><td colspan="2">ဒေါသမူ ၂ (တစ်ခါတစ်ရံ၊ တစ်ကြိမ်တွင် တစ်ခုသာ)</td></tr>
+<tr><td>မစ္ဆရိယ</td><td class="n">၂</td><td colspan="2">ဒေါသမူ ၂ (တစ်ခါတစ်ရံ၊ တစ်ကြိမ်တွင် တစ်ခုသာ)</td></tr>
+<tr><td>ကုက္ကုစ္စ</td><td class="n">၂</td><td colspan="2">ဒေါသမူ ၂ (တစ်ခါတစ်ရံ၊ တစ်ကြိမ်တွင် တစ်ခုသာ)</td></tr>
+<tr><td>ထိန</td><td class="n">၅</td><td colspan="2">သသင်္ခါရိက အကုသိုလ် ၅ (လောဘမူ ၄ + ဒေါသမူ ၁)</td></tr>
+<tr><td>မိဒ္ဓ</td><td class="n">၅</td><td colspan="2">သသင်္ခါရိက အကုသိုလ် ၅ (လောဘမူ ၄ + ဒေါသမူ ၁)</td></tr>
+<tr><td>ဝိစိကိစ္ဆာ</td><td class="n">၁</td><td colspan="2">ဝိစိကိစ္ဆာသမ္ပယုတ် မောဟမူ ၁</td></tr>
+<tr class="s"><td colspan="4">သောဘဏ ၂၅ — သောဘဏသာဓာရဏ ၁၉</td></tr>
+<tr><td>သဒ္ဓါ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>သတိ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ဟိရီ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ဩတ္တပ္ပ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>အလောဘ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>အဒေါသ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>တတြမဇ္ဈတ္တတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ကာယပဿဒ္ဓိ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>စိတ္တပဿဒ္ဓိ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ကာယလဟုတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>စိတ္တလဟုတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ကာယမုဒုတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>စိတ္တမုဒုတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ကာယကမ္မညတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>စိတ္တကမ္မညတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ကာယပါဂုညတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>စိတ္တပါဂုညတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>ကာယုဇုကတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr><td>စိတ္တုဇုကတာ</td><td class="n">၉၁</td><td colspan="2">သောဘဏစိတ်အားလုံးနှင့် ယှဉ် (၈၉ အလိုက် ၅၉)</td></tr>
+<tr class="s"><td colspan="4">သောဘဏ ၂၅ — ဝိရတိ ၃ / အပ္ပမညာ ၂ / ပညိန္ဒြေ ၁</td></tr>
+<tr><td>သမ္မာဝါစာ</td><td class="n">၄၈</td><td colspan="2">ကာမကုသိုလ် ၈ + လောကုတ္တရာ ၄၀ (ကာမမှာ တစ်ကြိမ်တွင် တစ်ခုစီ၊ လောကုတ္တရာမှာ သုံးခုလုံးအတူ)</td></tr>
+<tr><td>သမ္မာကမ္မန္တ</td><td class="n">၄၈</td><td colspan="2">ကာမကုသိုလ် ၈ + လောကုတ္တရာ ၄၀ (ကာမမှာ တစ်ကြိမ်တွင် တစ်ခုစီ၊ လောကုတ္တရာမှာ သုံးခုလုံးအတူ)</td></tr>
+<tr><td>သမ္မာအာဇီဝ</td><td class="n">၄၈</td><td colspan="2">ကာမကုသိုလ် ၈ + လောကုတ္တရာ ၄၀ (ကာမမှာ တစ်ကြိမ်တွင် တစ်ခုစီ၊ လောကုတ္တရာမှာ သုံးခုလုံးအတူ)</td></tr>
+<tr><td>ကရုဏာ</td><td class="n">၂၈</td><td colspan="2">ကာမကုသိုလ် ၈ + ကာမကြိယာ ၈ + ရူပ ပထမ-စတုတ္ထဈာန် ၁၂ (တစ်ကြိမ်တွင် တစ်ခုသာ)</td></tr>
+<tr><td>မုဒိတာ</td><td class="n">၂၈</td><td colspan="2">ကာမကုသိုလ် ၈ + ကာမကြိယာ ၈ + ရူပ ပထမ-စတုတ္ထဈာန် ၁၂ (တစ်ကြိမ်တွင် တစ်ခုသာ)</td></tr>
+<tr><td>ပညိန္ဒြေ</td><td class="n">၇၉</td><td colspan="2">ဉာဏ်ယှဉ်ကာမ ၁၂ + ရူပ ၁၅ + အရူပ ၁၂ + လောကုတ္တရာ ၄၀ (၈၉ အလိုက် ၄၇)</td></tr>
+<tr class="s"><td colspan="4">စိတ်နှင့် စေတသိက် ယှဉ်ပုံ (သင်္ဂဟ)</td></tr>
+<tr class="t"><td>စိတ်အုပ်စု</td><td class="n">စိတ်ရေ</td><td class="n">စေတသိက်ရေ</td><td>စေတသိက်အမည်</td></tr>
+<tr><td>ပဉ္စဝိညာဏ်</td><td class="n">၁၀</td><td class="n">၇</td><td>ဖဿ၊ ဝေဒနာ၊ သညာ၊ စေတနာ၊ ဧကဂ္ဂတာ၊ ဇီဝိတိန္ဒြေ၊ မနသိကာရ</td></tr>
+<tr><td>သမ္ပဋိစ္ဆိုင်၊ ဥပေက္ခာသန္တီရဏ၊ ပဉ္စဒ္ဒါရာဝဇ္ဇန်း</td><td class="n">၅</td><td class="n">၁၀</td><td>သဗ္ဗစိတ္တသာဓာရဏ ၇ + ဝိတက်၊ ဝိစာရ၊ အဓိမောက္ခ</td></tr>
+<tr><td>သောမနဿသန္တီရဏ</td><td class="n">၁</td><td class="n">၁၁</td><td>အထက် ၁၀ + ပီတိ</td></tr>
+<tr><td>မနောဒ္ဒါရာဝဇ္ဇန်း</td><td class="n">၁</td><td class="n">၁၁</td><td>သဗ္ဗစိတ္တသာဓာရဏ ၇ + ဝိတက်၊ ဝိစာရ၊ အဓိမောက္ခ၊ ဝီရိယ</td></tr>
+<tr><td>ဟသိတုပ္ပါဒ်</td><td class="n">၁</td><td class="n">၁၂</td><td>သဗ္ဗစိတ္တသာဓာရဏ ၇ + ဝိတက်၊ ဝိစာရ၊ အဓိမောက္ခ၊ ဝီရိယ၊ ပီတိ</td></tr>
+<tr><td>မောဟမူ (ဝိစိကိစ္ဆာယှဉ်)</td><td class="n">၁</td><td class="n">၁၅</td><td>သဗ္ဗစိတ္တသာဓာရဏ ၇ + ဝိတက်၊ ဝိစာရ၊ ဝီရိယ + အကုသိုလ်သာဓာရဏ ၄ + ဝိစိကိစ္ဆာ</td></tr>
+<tr><td>မောဟမူ (ဥဒ္ဓစ္စယှဉ်)</td><td class="n">၁</td><td class="n">၁၅</td><td>သဗ္ဗစိတ္တသာဓာရဏ ၇ + ဝိတက်၊ ဝိစာရ၊ အဓိမောက္ခ၊ ဝီရိယ + အကုသိုလ်သာဓာရဏ ၄</td></tr>
+<tr><td>လောဘမူ</td><td class="n">၈</td><td class="n">၁၈–၂၁</td><td>အညသမာန ၁၃ (ဥပေက္ခာမှာ ပီတိမပါ) + အကုသိုလ်သာဓာရဏ ၄ + လောဘ + ဒိဋ္ဌိ သို့ မာန (သသင်္ခါရိကမှာ ထိန၊ မိဒ္ဓ ပါ) — ၁၉၊ ၂၁၊ ၁၉၊ ၂၁၊ ၁၈၊ ၂၀၊ ၁၈၊ ၂၀</td></tr>
+<tr><td>ကာမသောဘဏ</td><td class="n">၂၄</td><td class="n">၃၁–၃၈</td><td>အညသမာန ၁၃ (ပီတိ၊ ဆန္ဒ အခြေအနေလိုက်) + သောဘဏသာဓာရဏ ၁၉ + ပညာ (ဉာဏ်ယှဉ်) + ဝိရတိ ၃ (ကုသိုလ်သာ) + အပ္ပမညာ ၂ (ကုသိုလ်၊ ကြိယာ) — ကုသိုလ် ၃၁–၃၈၊ ဝိပါက် ၃၁–၃၃၊ ကြိယာ ၃၁–၃၅</td></tr>
+<tr><td>ဒေါသမူ</td><td class="n">၂</td><td class="n">၂၀၊ ၂၂</td><td>အညသမာန ၁၂ (ပီတိမပါ) + အကုသိုလ်သာဓာရဏ ၄ + ဒေါသ၊ ဣဿာ၊ မစ္ဆရိယ၊ ကုက္ကုစ္စ (သသင်္ခါရိကမှာ ထိန၊ မိဒ္ဓ ပါ) — ဣဿာစသည် အားလုံးပါလျှင် ဖော်ပြကိန်း၊ တစ်ကြိမ်တွင် တစ်ခုသာ ပါလျှင် ၁၈၊ ၂၀</td></tr>
+<tr><td>ရူပါဝစရ (ကုသိုလ်၊ ဝိပါက်၊ ကြိယာ အတူတူ)</td><td class="n">၁၅</td><td class="n">၃၅၊ ၃၄၊ ၃၃၊ ၃၂၊ ၃၀</td><td>အညသမာန ၁၃ + သောဘဏသာဓာရဏ ၁၉ + ပညာ + အပ္ပမညာ ၂ — ပထမဈာန် ၃၅၊ ဒုတိယ ၃၄ (ဝိတက်ကျ)၊ တတိယ ၃၃ (ဝိစာရကျ)၊ စတုတ္ထ ၃၂ (ပီတိကျ)၊ ပဉ္စမ ၃၀ (အပ္ပမညာ ၂ မပါ)</td></tr>
+<tr><td>အရူပါဝစရ</td><td class="n">၁၂</td><td class="n">၃၀</td><td>အညသမာန ၁၀ (ဝိတက်၊ ဝိစာရ၊ ပီတိ မပါ) + သောဘဏသာဓာရဏ ၁၉ + ပညာ — ကုသိုလ်၊ ဝိပါက်၊ ကြိယာ အားလုံး ၃၀</td></tr>
+<tr><td>လောကုတ္တရာ</td><td class="n">၈ (၄၀)</td><td class="n">၃၆၊ ၃၅၊ ၃၄၊ ၃၃၊ ၃၃</td><td>အညသမာန ၁၃ + သောဘဏသာဓာရဏ ၁၉ + ပညာ + ဝိရတိ ၃ (အပ္ပမညာမပါ) — ပထမဈာန် ၃၆၊ ဒုတိယ ၃၅၊ တတိယ ၃၄၊ စတုတ္ထ ၃၃၊ ပဉ္စမ ၃၃</td></tr>
+<tr class="c"><td colspan="4">၃။ ပကိဏ္ဏကသင်္ဂဟ (ဝေဒနာ၊ ဟိတ်၊ ကိစ္စ၊ ဒွါရ၊ အာရုံ၊ ဝတ္ထု)</td></tr>
+<tr class="s"><td colspan="4">ဝေဒနာ ၅ ပါး (စိတ်အလိုက် ပေါင်း)</td></tr>
+<tr><td>သုခ / ဒုက္ခ</td><td class="n">၁ / ၁</td><td colspan="2">ကာယဝိညာဏ်နှင့်သာ ယှဉ်</td></tr>
+<tr><td>ဒေါမနဿ</td><td class="n">၂</td><td colspan="2">ဒေါသမူစိတ် ၂ ခုနှင့်သာ</td></tr>
+<tr><td>ကာမစိတ် ၅၄</td><td class="n">၅၄</td><td colspan="2">သုခ ၁၊ ဒုက္ခ ၁၊ သောမနဿ ၁၈၊ ဒေါမနဿ ၂၊ ဥပေက္ခာ ၃၂</td></tr>
+<tr><td>လောကီစိတ် ၈၁</td><td class="n">၈၁</td><td colspan="2">သုခ ၁၊ ဒုက္ခ ၁၊ သောမနဿ ၃၀၊ ဒေါမနဿ ၂၊ ဥပေက္ခာ ၄၇</td></tr>
+<tr class="t"><td>စိတ် ၁၂၁</td><td class="n">၁၂၁</td><td colspan="2">သုခ ၁၊ ဒုက္ခ ၁၊ သောမနဿ ၆၂၊ ဒေါမနဿ ၂၊ ဥပေက္ခာ ၅၅</td></tr>
+<tr class="s"><td colspan="4">ဟိတ်၊ ဒွါရ၊ အာရုံ၊ ဝတ္ထု</td></tr>
+<tr><td>ဟိတ်</td><td class="n">၆</td><td colspan="2">အကုသလမူလ ၃ (လောဘ၊ ဒေါသ၊ မောဟ)၊ ကုသလမူလ ၃ (အလောဘ၊ အဒေါသ၊ အမောဟ)</td></tr>
+<tr><td>ဒွါရ</td><td class="n">၆</td><td colspan="2">စက္ခု၊ သောတ၊ ဃာန၊ ဇိဝှါ၊ ကာယ၊ မနော</td></tr>
+<tr><td>အာရုံ</td><td class="n">၆</td><td colspan="2">ရူပါ၊ သဒ္ဒါ၊ ဂန္ဓာ၊ ရသာ၊ ဖောဋ္ဌဗ္ဗ၊ ဓမ္မာရုံ</td></tr>
+<tr><td>ဝတ္ထု</td><td class="n">၆</td><td colspan="2">စက္ခု၊ သောတ၊ ဃာန၊ ဇိဝှါ၊ ကာယ၊ ဟဒယ</td></tr>
+<tr class="s"><td colspan="4">ကိစ္စ ၁၄ ပါး / ဌာန ၁၀ ပါး (ဌာနတစ်ခုချင်း၏ စိတ်အရေအတွက်)</td></tr>
+<tr><td>၁ ပဋိသန္ဓေဌာန</td><td class="n">၁၉</td><td colspan="2">ပဋိသန္ဓေကိစ္စ — ဥပေက္ခာသန္တီရဏ ၂ + မဟာဝိပါက် ၈ + ရူပဝိပါက် ၅ + အရူပဝိပါက် ၄</td></tr>
+<tr><td>၂ ဘဝင်ဌာန</td><td class="n">၁၉</td><td colspan="2">ဘဝင်ကိစ္စ — ပဋိသန္ဓေစိတ်နှင့် အတူတူ</td></tr>
+<tr><td>၃ အာဝဇ္ဇန်းဌာန</td><td class="n">၂</td><td colspan="2">အာဝဇ္ဇန်းကိစ္စ — ပဉ္စဒ္ဒါရာဝဇ္ဇန်း၊ မနောဒ္ဒါရာဝဇ္ဇန်း</td></tr>
+<tr><td>၄ ပဉ္စဝိညာဏ်ဌာန</td><td class="n">၁၀</td><td colspan="2">ကိစ္စ ၅ ပါး — ဒဿန (စက္ခုဝိညာဏ် ၂)၊ သဝန (သောတဝိညာဏ် ၂)၊ ဃာယန (ဃာနဝိညာဏ် ၂)၊ သာယန (ဇိဝှါဝိညာဏ် ၂)၊ ဖုသန (ကာယဝိညာဏ် ၂)</td></tr>
+<tr><td>၅ သမ္ပဋိစ္ဆိုင်ဌာန</td><td class="n">၂</td><td colspan="2">သမ္ပဋိစ္ဆိုင်ကိစ္စ — ကုသိုလ်ဝိပါက် ၁၊ အကုသိုလ်ဝိပါက် ၁</td></tr>
+<tr><td>၆ သန္တီရဏဌာန</td><td class="n">၃</td><td colspan="2">သန္တီရဏကိစ္စ — ဥပေက္ခာ ၂ + သောမနဿ ၁</td></tr>
+<tr><td>၇ ဝုဋ္ဌောဌာန</td><td class="n">၁</td><td colspan="2">ဝုဋ္ဌောကိစ္စ — မနောဒ္ဒါရာဝဇ္ဇန်း</td></tr>
+<tr><td>၈ ဇောဌာန</td><td class="n">၅၅</td><td colspan="2">ဇောကိစ္စ — ဇောစိတ် ၅၅</td></tr>
+<tr><td>၉ တဒါရုံဌာန</td><td class="n">၁၁</td><td colspan="2">တဒါရုံကိစ္စ — သန္တီရဏ ၃ + မဟာဝိပါက် ၈</td></tr>
+<tr><td>၁၀ စုတိဌာန</td><td class="n">၁၉</td><td colspan="2">စုတိကိစ္စ — ပဋိသန္ဓေ၊ ဘဝင်နှင့် အတူတူ</td></tr>
+<tr class="t"><td>ကိစ္စ ၁၄ ပါး</td><td class="n">၁၄</td><td colspan="2">ပဋိသန္ဓေ၊ ဘဝင်၊ အာဝဇ္ဇန်း၊ ဒဿန၊ သဝန၊ ဃာယန၊ သာယန၊ ဖုသန၊ သမ္ပဋိစ္ဆိုင်၊ သန္တီရဏ၊ ဝုဋ္ဌော၊ ဇော၊ တဒါရုံ၊ စုတိ</td></tr>
+<tr class="c"><td colspan="4">၄။ ဝီထိသင်္ဂဟ (ဝီထိ၊ ဇော၊ ပုဂ္ဂိုလ်)</td></tr>
+<tr class="s"><td colspan="4">ဝီထိ</td></tr>
+<tr><td>ပဉ္စဒ္ဒါရဝီထိ</td><td class="n">၁၁</td><td colspan="2">အတီတဘဝင် → ဘဝင်္ဂစလန → ဘဝင်္ဂုပစ္ဆေဒ → ပဉ္စဒ္ဒါရာဝဇ္ဇန်း → ပဉ္စဝိညာဏ် → သမ္ပဋိစ္ဆိုင် → သန္တီရဏ → ဝုဋ္ဌော → ဇော ၇ ကြိမ် → တဒါလမ္ဗဏ ၂ ကြိမ် → ဘဝင်ပြန်ကျ</td></tr>
+<tr><td>မနောဒ္ဒါရဝီထိ</td><td class="n">၆</td><td colspan="2">ဘဝင်္ဂစလန → ဘဝင်္ဂုပစ္ဆေဒ → မနောဒ္ဒါရာဝဇ္ဇန်း → ဇော ၇ ကြိမ် → တဒါလမ္ဗဏ ၂ ကြိမ် → ဘဝင်ပြန်ကျ</td></tr>
+<tr><td>ဇောကြိမ်ရေ</td><td class="n">၇ / ၅</td><td colspan="2">ပုံမှန် ၇ ကြိမ်၊ မရဏာသန္န ၅ ကြိမ်</td></tr>
+<tr><td>ရုပ်အသက်</td><td class="n">၁၇</td><td colspan="2">စိတ်ခဏ ၁၇ ခု</td></tr>
+<tr class="s"><td colspan="4">ဇောစိတ် ၅၅</td></tr>
+<tr><td>အကုသိုလ်ဇော</td><td class="n">၁၂</td><td colspan="2">သောမနဿ ၄၊ ဒေါမနဿ ၂၊ ဥပေက္ခာ ၆</td></tr>
+<tr><td>ကာမကုသိုလ်ဇော</td><td class="n">၈</td><td colspan="2">သောမနဿ ၄၊ ဥပေက္ခာ ၄</td></tr>
+<tr><td>ကာမကြိယာဇော (ရဟန္တာ)</td><td class="n">၈</td><td colspan="2">သောမနဿ ၄၊ ဥပေက္ခာ ၄</td></tr>
+<tr><td>ဟသိတုပ္ပါဒ် (ရဟန္တာ)</td><td class="n">၁</td><td colspan="2">သောမနဿ ၁</td></tr>
+<tr><td>မဟဂ္ဂုတ်ကုသိုလ်ဇော</td><td class="n">၉</td><td colspan="2">ရူပ ၅ + အရူပ ၄ · သောမနဿ ၄၊ ဥပေက္ခာ ၅</td></tr>
+<tr><td>မဟဂ္ဂုတ်ကြိယာဇော</td><td class="n">၉</td><td colspan="2">ရူပ ၅ + အရူပ ၄ · သောမနဿ ၄၊ ဥပေက္ခာ ၅</td></tr>
+<tr><td>လောကုတ္တရာဇော</td><td class="n">၈</td><td colspan="2">မဂ် ၄ + ဖိုလ် ၄</td></tr>
+<tr class="t"><td>စုစုပေါင်း</td><td class="n">၅၅</td><td colspan="2">ကာမဇော ၂၉ + အပ္ပနာဇော ၂၆ · ဇော ၈၇ အလိုက် သောမနဿ ၅၃၊ ဒေါမနဿ ၂၊ ဥပေက္ခာ ၃၂</td></tr>
+<tr class="s"><td colspan="4">ပုဂ္ဂိုလ် ၁၂ ပါး</td></tr>
+<tr><td>ပုထုဇ္ဇန်</td><td class="n">၄</td><td colspan="2">ဒုဂ္ဂတိအဟိတ်၊ သုဂတိအဟိတ်၊ ဒုဟိတ်၊ တိဟိတ် (ပဋိသန္ဓေ ဟိတ်အလိုက် ခွဲ)</td></tr>
+<tr><td>သောတာပန် (မဂ်၊ ဖိုလ်)</td><td class="n">၂</td><td colspan="2">ပယ်ပြီး — ဒိဋ္ဌိယှဉ် လောဘမူ ၄ + ဝိစိကိစ္ဆာ ၁ = ၅</td></tr>
+<tr><td>သကဒါဂါမိ (မဂ်၊ ဖိုလ်)</td><td class="n">၂</td><td colspan="2">ပယ်ပြီး — သောတာပန်နည်းတူ</td></tr>
+<tr><td>အနာဂါမိ (မဂ်၊ ဖိုလ်)</td><td class="n">၂</td><td colspan="2">ပယ်ပြီး — အထက် ၅ + ဒေါသမူ ၂ = ၇</td></tr>
+<tr><td>ရဟန္တာ (မဂ်၊ ဖိုလ်)</td><td class="n">၂</td><td colspan="2">အကုသိုလ် ၁၂ အားလုံး ပယ်ပြီး၊ ကုသိုလ်မဖြစ်တော့ဘဲ ကြိယာဇောသာ ဖြစ်</td></tr>
+<tr class="t"><td>စုစုပေါင်း</td><td class="n">၁၂</td><td colspan="2">ပုထုဇ္ဇန် ၄ + အရိယာ ၈</td></tr>
+<tr class="c"><td colspan="4">၅။ ဝီထိမုတ္တသင်္ဂဟ (ပဋိသန္ဓေ၊ ဘူမိ)</td></tr>
+<tr class="s"><td colspan="4">ပဋိသန္ဓေ - ဘဝင် - စုတိ (စိတ် ၁၉ ခု၊ တစ်ဘဝလုံး စိတ်တစ်မျိုးတည်း)</td></tr>
+<tr><td>အပါယ်ဘူမိ</td><td class="n">၁</td><td colspan="2">အကုသိုလ်ဝိပါက် ဥပေက္ခာသန္တီရဏ</td></tr>
+<tr><td>ကာမသုဂတိ အဟိတ်</td><td class="n">၁</td><td colspan="2">ကုသိုလ်ဝိပါက် ဥပေက္ခာသန္တီရဏ</td></tr>
+<tr><td>ကာမသုဂတိ ဟိတ်ရှိ</td><td class="n">၈</td><td colspan="2">မဟာဝိပါက် (ဒုဟိတ် = ဉာဏ်မယှဉ် ၄၊ တိဟိတ် = ဉာဏ်ယှဉ် ၄)</td></tr>
+<tr><td>ရူပဘူမိ</td><td class="n">၅</td><td colspan="2">ရူပဝိပါက် ၅ (အသညသတ်မှာ စိတ်မရှိ၊ ရုပ်သက်သက်)</td></tr>
+<tr><td>အရူပဘူမိ</td><td class="n">၄</td><td colspan="2">အရူပဝိပါက် ၄</td></tr>
+<tr class="t"><td>စုစုပေါင်း</td><td class="n">၁၉</td><td colspan="2">၁ + ၁ + ၈ + ၅ + ၄</td></tr>
+<tr class="s"><td colspan="4">ဘူမိ ၃၁ ပါး</td></tr>
+<tr><td>အပါယ်ဘူမိ</td><td class="n">၄</td><td colspan="2">နိရယ်၊ တိရစ္ဆာန်၊ ပြိတ္တာ၊ အသုရကာယ်</td></tr>
+<tr><td>ကာမသုဂတိ</td><td class="n">၇</td><td colspan="2">လူ ၁ + နတ် ၆</td></tr>
+<tr><td>ရူပဘူမိ</td><td class="n">၁၆</td><td colspan="2">ပထမဈာန် ၃၊ ဒုတိယ ၃၊ တတိယ ၃၊ စတုတ္ထ ၇ (ဝေဟပ္ဖိုလ်၊ အသညသတ်၊ သုဒ္ဓါဝါသ ၅)</td></tr>
+<tr><td>အရူပဘူမိ</td><td class="n">၄</td><td colspan="2">အာကာသာနဉ္စာယတန၊ ဝိညာဏဉ္စာယတန၊ အာကိဉ္စညာယတန၊ နေဝသညာနာသညာယတန</td></tr>
+<tr class="t"><td>ဘူမိ စုစုပေါင်း</td><td class="n">၃၁</td><td colspan="2">၄ + ၇ + ၁၆ + ၄</td></tr>
+<tr class="c"><td colspan="4">၆။ ရုပ်သင်္ဂဟ (ရုပ်၊ နိဗ္ဗာန်)</td></tr>
+<tr class="s"><td colspan="4">ရုပ် ၂၈ + နိဗ္ဗာန်</td></tr>
+<tr><td>ဘူတရုပ်</td><td class="n">၄</td><td colspan="2">ပထဝီ၊ အာပေါ၊ တေဇော၊ ဝါယော</td></tr>
+<tr><td>ဥပါဒါရုပ်</td><td class="n">၂၄</td><td colspan="2">ပသာဒ ၅၊ ဂေါစရ ၄၊ ဘာဝ ၂၊ ဟဒယ ၁၊ ဇီဝိတ ၁၊ အာဟာရ ၁၊ ပရိစ္ဆေဒ ၁၊ ဝိညတ္တိ ၂၊ ဝိကာရ ၃၊ လက္ခဏ ၄</td></tr>
+<tr><td>နိဗ္ဗာန်</td><td class="n">၁</td><td colspan="2">အသင်္ခတဓာတ် (ပရမတ္ထ ၄ ပါးအနက် စတုတ္ထ)</td></tr>
+<tr class="s"><td colspan="4">ရုပ်ဖြစ်စေသော အကြောင်း ၄ ပါး</td></tr>
+<tr><td>ကမ္မဇရုပ်</td><td class="n">၁၈</td><td colspan="2">ကမ္မ (အတိတ်စေတနာ) က ဖြစ်စေ၊ ပသာဒ ၅၊ ဘာဝ ၂၊ ဟဒယ၊ ဇီဝိတ ပါ (ကမ္မဇသာ)</td></tr>
+<tr><td>စိတ္တဇရုပ်</td><td class="n">၁၅</td><td colspan="2">စိတ်က ဖြစ်စေ၊ ဝိညတ္တိ ၂ (စိတ္တဇသာ)၊ သဒ္ဒါ၊ ဝိကာရ ၃ ပါ</td></tr>
+<tr><td>ဥတုဇရုပ်</td><td class="n">၁၃</td><td colspan="2">ဥတု (တေဇော) က ဖြစ်စေ၊ သဒ္ဒါ၊ ဝိကာရ ၃ ပါ</td></tr>
+<tr><td>အာဟာရဇရုပ်</td><td class="n">၁၂</td><td colspan="2">အာဟာရ (ဩဇာ) က ဖြစ်စေ၊ ဝိကာရ ၃ ပါ</td></tr>
+<tr class="c"><td colspan="4">၇။ သမုစ္စယသင်္ဂဟ (စုပေါင်းချက်)</td></tr>
+<tr class="s"><td colspan="4">အကုသိုလ်သင်္ဂဟ</td></tr>
+<tr><td>အာသဝ၊ ဩဃ၊ ယောဂ</td><td class="n">၄</td><td colspan="2">ကာမ၊ ဘဝ၊ ဒိဋ္ဌိ၊ အဝိဇ္ဇာ</td></tr>
+<tr><td>ဂန္ထ</td><td class="n">၄</td><td colspan="2">အဘိဇ္ဈာ၊ ဗျာပါဒ၊ သီလဗ္ဗတပရာမာသ၊ ဣဒံသစ္စာဘိနိဝေသ</td></tr>
+<tr><td>ဥပါဒါန်</td><td class="n">၄</td><td colspan="2">ကာမုပါဒါန်၊ ဒိဋ္ဌုပါဒါန်၊ သီလဗ္ဗတုပါဒါန်၊ အတ္တဝါဒုပါဒါန်</td></tr>
+<tr><td>နီဝရဏ</td><td class="n">၆</td><td colspan="2">ကာမစ္ဆန္ဒ၊ ဗျာပါဒ၊ ထိနမိဒ္ဓ၊ ဥဒ္ဓစ္စကုက္ကုစ္စ၊ ဝိစိကိစ္ဆာ၊ အဝိဇ္ဇာ</td></tr>
+<tr><td>အနုသယ</td><td class="n">၇</td><td colspan="2">ကာမရာဂ၊ ဘဝရာဂ၊ ပဋိဃ၊ မာန၊ ဒိဋ္ဌိ၊ ဝိစိကိစ္ဆာ၊ အဝိဇ္ဇာ</td></tr>
+<tr><td>သံယောဇဉ်</td><td class="n">၁၀</td><td colspan="2">ကာမရာဂ၊ ဘဝရာဂ၊ ပဋိဃ၊ မာန၊ ဒိဋ္ဌိ၊ သီလဗ္ဗတပရာမာသ၊ ဝိစိကိစ္ဆာ၊ ဣဿာ၊ မစ္ဆရိယ၊ အဝိဇ္ဇာ (အဘိဓမ္မနည်း)</td></tr>
+<tr><td>ကိလေသာ</td><td class="n">၁၀</td><td colspan="2">လောဘ၊ ဒေါသ၊ မောဟ၊ မာန၊ ဒိဋ္ဌိ၊ ဝိစိကိစ္ဆာ၊ ထိန၊ ဥဒ္ဓစ္စ၊ အဟိရိက၊ အနောတ္တပ္ပ</td></tr>
+<tr class="s"><td colspan="4">မိဿကသင်္ဂဟ</td></tr>
+<tr><td>ဈာနင်္ဂ</td><td class="n">၇</td><td colspan="2">ဝိတက်၊ ဝိစာရ၊ ပီတိ၊ ဧကဂ္ဂတာ၊ သောမနဿ၊ ဒေါမနဿ၊ ဥပေက္ခာ</td></tr>
+<tr><td>မဂ္ဂင်္ဂ</td><td class="n">၁၂</td><td colspan="2">သမ္မာမဂ် ၈ + မိစ္ဆာဒိဋ္ဌိ၊ မိစ္ဆာသင်္ကပ္ပ၊ မိစ္ဆာဝါယာမ၊ မိစ္ဆာသမာဓိ</td></tr>
+<tr><td>ဣန္ဒြေ</td><td class="n">၂၂</td><td colspan="2">စက္ခု၊ သောတ၊ ဃာန၊ ဇိဝှါ၊ ကာယ၊ ဣတ္ထိ၊ ပုရိသ၊ ဇီဝိတ၊ မနော၊ သုခ၊ ဒုက္ခ၊ သောမနဿ၊ ဒေါမနဿ၊ ဥပေက္ခာ၊ သဒ္ဓါ၊ ဝီရိယ၊ သတိ၊ သမာဓိ၊ ပညာ၊ အနညာတညဿာမီတိန္ဒြေ၊ အညိန္ဒြေ၊ အညာတာဝိန္ဒြေ</td></tr>
+<tr><td>ဗလ</td><td class="n">၉</td><td colspan="2">သဒ္ဓါ၊ ဝီရိယ၊ သတိ၊ သမာဓိ၊ ပညာ၊ ဟိရီ၊ ဩတ္တပ္ပ၊ အဟိရိက၊ အနောတ္တပ္ပ</td></tr>
+<tr><td>အဓိပတိ</td><td class="n">၄</td><td colspan="2">ဆန္ဒ၊ ဝီရိယ၊ စိတ္တ၊ ဝီမံသ</td></tr>
+<tr><td>အာဟာရ</td><td class="n">၄</td><td colspan="2">ကဗဠီကာရ၊ ဖဿ၊ မနောသဉ္စေတနာ၊ ဝိညာဏ်</td></tr>
+<tr class="s"><td colspan="4">ဗောဓိပက္ခိယသင်္ဂဟ</td></tr>
+<tr><td>ဗောဓိပက္ခိယ</td><td class="n">၃၇</td><td colspan="2">သတိပဋ္ဌာန် ၄၊ သမ္မပ္ပဓာန် ၄၊ ဣဒ္ဓိပါဒ် ၄၊ ဣန္ဒြေ ၅၊ ဗိုလ် ၅၊ ဗောဇ္ဈင် ၇၊ မဂ္ဂင် ၈</td></tr>
+<tr class="s"><td colspan="4">သဗ္ဗသင်္ဂဟ</td></tr>
+<tr><td>ခန္ဓာ</td><td class="n">၅</td><td colspan="2">ရုပ်၊ ဝေဒနာ၊ သညာ၊ သင်္ခါရ၊ ဝိညာဏ်</td></tr>
+<tr><td>အာယတန</td><td class="n">၁၂</td><td colspan="2">အတွင်း ၆ (စက္ခု…မနော) + အပြင် ၆ (ရူပါ…ဓမ္မာရုံ)</td></tr>
+<tr><td>ဓာတ်</td><td class="n">၁၈</td><td colspan="2">စက္ခုဓာတ်၊ ရူပဓာတ်၊ စက္ခုဝိညာဏဓာတ် စသည် ဒွါရ ၆ × ၃</td></tr>
+<tr><td>သစ္စာ</td><td class="n">၄</td><td colspan="2">ဒုက္ခ၊ သမုဒယ၊ နိရောဓ၊ မဂ္ဂ</td></tr>
+<tr class="c"><td colspan="4">၈။ ပစ္စယသင်္ဂဟ (ပစ္စည်း)</td></tr>
+<tr class="s"><td colspan="4">ပဋိစ္စသမုပ္ပါဒ်</td></tr>
+<tr><td>ပဋိစ္စသမုပ္ပါဒ်</td><td class="n">၁၂</td><td colspan="2">အဝိဇ္ဇာ၊ သင်္ခါရ၊ ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ၊ တဏှာ၊ ဥပါဒါန်၊ ဘဝ၊ ဇာတိ၊ ဇရာမရဏ</td></tr>
+<tr><td>ဝဋ် ၃ ပါး</td><td class="n">၃</td><td colspan="2">ကိလေသာဝဋ် ၃ (အဝိဇ္ဇာ၊ တဏှာ၊ ဥပါဒါန်)၊ ကမ္မဝဋ် ၂ (သင်္ခါရ၊ ကမ္မဘဝ)၊ ဝိပါကဝဋ် ၇ (ကျန်)</td></tr>
+<tr><td>ကာလ ၃ ပါး</td><td class="n">၃</td><td colspan="2">အတိတ် ၂ (အဝိဇ္ဇာ၊ သင်္ခါရ)၊ ပစ္စုပ္ပန် ၈ (ဝိညာဏ်မှ ဘဝထိ)၊ အနာဂတ် ၂ (ဇာတိ၊ ဇရာမရဏ)</td></tr>
+<tr class="s"><td colspan="4">ပဋ္ဌာန်းပစ္စည်း ၂၄ ပါး</td></tr>
+<tr><td>ပစ္စည်း</td><td class="n">၂၄</td><td colspan="2">ဟေတု၊ အာရမ္မဏ၊ အဓိပတိ၊ အနန္တရ၊ သမနန္တရ၊ သဟဇာတ၊ အညမည၊ နိဿယ၊ ဥပနိဿယ၊ ပုရေဇာတ၊ ပစ္ဆာဇာတ၊ အာသေဝန၊ ကမ္မ၊ ဝိပါက၊ အာဟာရ၊ ဣန္ဒြေ၊ ဈာန၊ မဂ္ဂ၊ သမ္ပယုတ္တ၊ ဝိပ္ပယုတ္တ၊ အတ္ထိ၊ နတ္ထိ၊ ဝိဂတ၊ အဝိဂတ</td></tr>
+<tr class="c"><td colspan="4">၉။ ကမ္မဋ္ဌာနသင်္ဂဟ</td></tr>
+<tr class="s"><td colspan="4">သမထကမ္မဋ္ဌာန ၄၀</td></tr>
+<tr><td>ကသိုဏ်း</td><td class="n">၁၀</td><td colspan="2">ပထဝီ၊ အာပေါ၊ တေဇော၊ ဝါယော၊ နီလ၊ ပီတ၊ လောဟိတ၊ ဩဒါတ၊ အာကာသ၊ အာလောက</td></tr>
+<tr><td>အသုဘ</td><td class="n">၁၀</td><td colspan="2">ဥဒ္ဓုမာတက စသည် အသေကောင်ပုံစံ ၁၀ မျိုး</td></tr>
+<tr><td>အနုဿတိ</td><td class="n">၁၀</td><td colspan="2">ဗုဒ္ဓ၊ ဓမ္မ၊ သံဃ၊ သီလ၊ စာဂ၊ ဒေဝတာ၊ မရဏ၊ ကာယဂတာသတိ၊ အာနာပါန၊ ဥပသမ</td></tr>
+<tr><td>ဗြဟ္မဝိဟာရ</td><td class="n">၄</td><td colspan="2">မေတ္တာ၊ ကရုဏာ၊ မုဒိတာ၊ ဥပေက္ခာ</td></tr>
+<tr><td>အရူပ</td><td class="n">၄</td><td colspan="2">အာကာသာနဉ္စာယတန စသည် အရူပဈာန် ၄ ပါး</td></tr>
+<tr><td>အာဟာရေပဋိကူလသညာ၊ စတုဓာတုဝဝတ္ထာန</td><td class="n">၂</td><td colspan="2">၁ + ၁</td></tr>
+<tr><td>စုစုပေါင်း</td><td class="n">၄၀</td><td colspan="2">၁၀ + ၁၀ + ၁၀ + ၄ + ၄ + ၁ + ၁</td></tr>
+<tr class="s"><td colspan="4">ဝိပဿနာကမ္မဋ္ဌာန</td></tr>
+<tr><td>လက္ခဏာ</td><td class="n">၃</td><td colspan="2">အနိစ္စ၊ ဒုက္ခ၊ အနတ္တ</td></tr>
+<tr><td>ဝိသုဒ္ဓိ</td><td class="n">၇</td><td colspan="2">သီလ၊ စိတ္တ၊ ဒိဋ္ဌိ၊ ကင်္ခါဝိတရဏ၊ မဂ္ဂါမဂ္ဂဉာဏဒဿန၊ ပဋိပဒါဉာဏဒဿန၊ ဉာဏဒဿန</td></tr>
+</table></div>`;
+}
+
 let tab = "list", fa = "ဝေဒနာ", st = [];
 
 function render() {
   const s = st[st.length - 1];
   let h = "";
   if (!s) {
-    h = sysBar() + `<div class="seg">` +
+        h = sysBar() + `<div class="seg">` +
       `<button data-t="list" aria-pressed="${tab == "list"}">စိတ်စာရင်း</button>` +
       `<button data-t="flt" aria-pressed="${tab == "flt"}">ခေါင်းစဉ်ဖြင့် ရှာရန်</button>` +
       `<button data-t="vithi" aria-pressed="${tab == "vithi"}">ဝီထိ</button>` +
       `<button data-t="rupa" aria-pressed="${tab == "rupa"}">ရုပ် ၂၈</button>` +
+      `<button data-t="tbl" aria-pressed="${tab == "tbl"}">ဇယား</button>` +
+      `<button data-t="ai" aria-pressed="${tab == "ai"}">AI</button>` +
       `<button data-t="gl" aria-pressed="${tab == "gl"}">အဓိပ္ပါယ်</button>` +
       `<button data-t="study" aria-pressed="${tab == "study"}">ကျက်ရန်</button>` +
       `<button data-t="exam" aria-pressed="${tab == "exam"}">မေးခွန်း</button>` +
       `<button data-t="mine" aria-pressed="${tab == "mine"}">ကိုယ်ပိုင်</button>` +
-      
       `</div>`;
-    if (tab == "gl") h += glHome();
+    if (tab == "ai") h += aiHome();
+    else if (tab == "gl") h += glHome();
     else if (tab == "mine") h += mineHome();
     else if (tab == "study") h += studyHome();
     else if (tab == "exam") h += examHome();
     else if (tab == "vithi") h += vithiHome();
     else if (tab == "rupa") h += rupaHome();
+    else if (tab == "tbl") h += tblHome();
     else if (tab == "list") {
       const CITTA_MAIN_GROUPS = [
         {
@@ -2899,6 +3116,7 @@ document.body.classList.toggle("quiz-active", Boolean(isQuizPlaying));
 $("app").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.id === "getAiBtn") { handleAiAsk(b); return; }
   if (b.dataset.fs) {
     FSize = Math.min(26, Math.max(12, FSize + (b.dataset.fs === "+" ? 2 : -2)));
     document.documentElement.style.fontSize = FSize + "px";
@@ -3131,7 +3349,11 @@ function renderDictResults() {
   if (!resEl || !topicEl || !letterEl) return;
 
   const baseAll = typeof getAllDictItems === "function" ? getAllDictItems() : [];
-  const all = [...baseAll, ...EXTERNAL_DICT_ITEMS];
+  const extItems = Array.isArray(typeof EXTERNAL_DICT_ITEMS !== "undefined" ? EXTERNAL_DICT_ITEMS : null)
+    ? EXTERNAL_DICT_ITEMS
+    : [];
+  const all = [...baseAll, ...extItems];
+
   const topics = typeof getDictTopics === "function"
     ? getDictTopics(all)
     : ["အားလုံး", ...new Set(all.map(x => x.topic).filter(Boolean))];
@@ -3153,29 +3375,32 @@ function renderDictResults() {
       ? getMyanmarFirstConsonant(word)
       : word.trim().charAt(0);
 
-    if (DICT_ST.topic !== "အားလုံး" && topic !== DICT_ST.topic) return false;
-    if (DICT_ST.letter !== "အားလုံး" && firstCh !== DICT_ST.letter) return false;
-    if (kw && !word.toLowerCase().includes(kw) && !meaning.toLowerCase().includes(kw)) return false;
-    return true;
+    const okTopic = DICT_ST.topic === "အားလုံး" || topic === DICT_ST.topic;
+    const okLetter = DICT_ST.letter === "အားလုံး" || firstCh === DICT_ST.letter;
+    const okQ = !kw || word.toLowerCase().includes(kw) || meaning.toLowerCase().includes(kw);
+    return okTopic && okLetter && okQ;
   });
 
   if (!filtered.length) {
-    resEl.innerHTML = `<div class="note">ကိုက်ညီသော စကားလုံး မတွေ့ပါ။</div>`;
+    resEl.innerHTML = `<div class="note">ရှာဖွေမှုနှင့် ကိုက်ညီသော အဓိပ္ပာယ် မတွေ့ပါ။</div>`;
     return;
   }
 
-  const shown = filtered.slice(0, 80);
-  resEl.innerHTML =
-    `<div class="note" style="margin:0">တွေ့ရှိမှု - ${filtered.length} ပုဒ် ${filtered.length > 80 ? "(ပထမ ၈၀ ပုဒ်သာ ပြထားသည်)" : ""}</div>` +
-    shown.map(it => `
-      <div class="dict-item-card" ${typeof it.glIndex === "number" && it.glIndex >= 0 ? `data-gi="${it.glIndex}" style="cursor:pointer"` : ""}>
+  resEl.innerHTML = filtered.map(it => {
+    const word = String(it.word || "");
+    const meaning = String(it.meaning || "");
+    const topic = String(it.topic || "အခြား");
+    const gi = typeof it.glIndex === "number" ? it.glIndex : -1;
+    return `
+      <div class="dict-item-card" ${gi >= 0 ? `data-dgi="${gi}" style="cursor:pointer"` : ""}>
         <div class="dict-item-head">
-          <span class="dict-item-word">${esc(it.word || "")}</span>
-          <span class="dict-item-tag">${esc(it.topic || "အခြား")}</span>
+          <span class="dict-item-word">${esc(word)}</span>
+          <span class="dict-item-tag">${esc(topic)}</span>
         </div>
-        <div class="dict-item-meaning">${esc(it.meaning || "")}</div>
+        <div class="dict-item-meaning">${esc(meaning)}</div>
       </div>
-    `).join("");
+    `;
+  }).join("");
 }
 
 function bindDictEventsOnce() {
@@ -3189,6 +3414,46 @@ function bindDictEventsOnce() {
       renderDictResults();
     }
   });
+
+  document.addEventListener("input", e => {
+  if (e.target && e.target.id === "gnmSearchInput") {
+    DICT_ST.q = e.target.value;
+    renderDictResults();
+  }
+});
+
+document.addEventListener("click", e => {
+  const clearBtn = e.target.closest("#gnmClearBtn");
+  if (clearBtn) {
+    DICT_ST.q = "";
+    DICT_ST.topic = "အားလုံး";
+    DICT_ST.letter = "အားလုံး";
+    const inp = document.getElementById("gnmSearchInput");
+    if (inp) inp.value = "";
+    renderDictResults();
+    return;
+  }
+
+  const tp = e.target.closest("[data-dtopic]");
+  if (tp) {
+    DICT_ST.topic = tp.dataset.dtopic;
+    renderDictResults();
+    return;
+  }
+
+  const lt = e.target.closest("[data-dletter]");
+  if (lt) {
+    DICT_ST.letter = lt.dataset.dletter;
+    renderDictResults();
+    return;
+  }
+
+  const card = e.target.closest("[data-dgi]");
+  if (card) {
+    st.push({ g: +card.dataset.dgi });
+    render();
+  }
+});
 
   appEl.addEventListener("click", (e) => {
     const clearBtn = e.target.closest("#gnmClearBtn");
@@ -3264,6 +3529,311 @@ bindDictEventsOnce();
 if (typeof render === "function") render();
 renderDictResults();
 loadExternalDhammaDict();
+
+// 1. API Config (လိုအပ်သလို URL / Key ပြောင်းသုံးနိုင်ပါတယ်)
+const API_CONFIG = {
+  dictUrl: "",        // ဥပမာ: "https://your-worker-or-script-url/dict"
+  examUrl: "",        // ဥပမာ: "https://your-worker-or-script-url/exams"
+  syncUrl: "",        // ဥပမာ: "https://your-worker-or-script-url/sync"
+  aiProxyUrl: "https://summer-wood-41b4.sback0065.workers.dev/ask-ai",
+  geminiApiKey: "",
+  timeoutMs: 8000
+};
+
+// Timeout ပါတဲ့ safe fetch helper
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = API_CONFIG.timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// 2. အဘိဓာန် API ကနေ ဒေတာဆွဲယူပြီး EXTRA_DICT / EXTERNAL_DICT_ITEMS ထဲ ပေါင်းထည့်ခြင်း
+async function syncDictionaryFromApi() {
+  if (!API_CONFIG.dictUrl) return;
+  try {
+    const data = await fetchJsonWithTimeout(API_CONFIG.dictUrl);
+    const items = Array.isArray(data) ? data : (data.items || []);
+    if (!items.length) return;
+
+    // Cache သိမ်းထားခြင်း (offline ပြန်သုံးရန်)
+    localStorage.setItem("abhi_api_dict_cache", JSON.stringify(items));
+    mergeApiDictItems(items);
+  } catch (err) {
+    const cached = localStorage.getItem("abhi_api_dict_cache");
+    if (cached) {
+      try { mergeApiDictItems(JSON.parse(cached)); } catch (_) {}
+    }
+    console.warn("Dict API fallback used:", err.message);
+  }
+}
+
+function mergeApiDictItems(items) {
+  if (typeof EXTERNAL_DICT_ITEMS !== "undefined" && Array.isArray(EXTERNAL_DICT_ITEMS)) {
+    const existingKeys = new Set(EXTERNAL_DICT_ITEMS.map(x => `${x.term || ""}__${x.category || ""}`));
+    for (const item of items) {
+      const key = `${item.term || ""}__${item.category || ""}`;
+      if (!existingKeys.has(key)) {
+        EXTERNAL_DICT_ITEMS.push(item);
+        existingKeys.add(key);
+      }
+    }
+  }
+  if (typeof renderDictResults === "function") {
+    try { renderDictResults(); } catch (_) {}
+  }
+}
+
+// 3. မေးခွန်းဘဏ် (EXAM_BANK) API ကနေ မေးခွန်းအသစ် ထည့်ခြင်း
+async function syncExamBankFromApi() {
+  if (!API_CONFIG.examUrl || typeof EXAM_BANK === "undefined") return;
+  try {
+    const data = await fetchJsonWithTimeout(API_CONFIG.examUrl);
+    const questions = Array.isArray(data) ? data : (data.questions || []);
+    if (!questions.length) return;
+
+    localStorage.setItem("abhi_api_exam_cache", JSON.stringify(questions));
+    mergeApiQuestions(questions);
+  } catch (err) {
+    const cached = localStorage.getItem("abhi_api_exam_cache");
+    if (cached) {
+      try { mergeApiQuestions(JSON.parse(cached)); } catch (_) {}
+    }
+    console.warn("Exam API fallback used:", err.message);
+  }
+}
+
+function mergeApiQuestions(questions) {
+  const existingQ = new Set(EXAM_BANK.map(q => q.q || q.question));
+  for (const q of questions) {
+    const title = q.q || q.question;
+    if (title && !existingQ.has(title)) {
+      EXAM_BANK.push(q);
+      existingQ.add(title);
+    }
+  }
+}
+
+// 4. မှတ်စု / တိုးတက်မှု Cloud Sync (Push & Pull)
+async function pushProgressToApi(payload) {
+  if (!API_CONFIG.syncUrl) return false;
+  try {
+    await fetchJsonWithTimeout(API_CONFIG.syncUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return true;
+  } catch (err) {
+    console.warn("Sync push failed:", err.message);
+    return false;
+  }
+}
+
+// 5. App ထဲရှိဒေတာမှ မေးခွန်းနှင့်သက်ဆိုင်ရာ အချက်အလက်များကို စုစည်းခြင်း
+function buildAbhiContext(question) {
+  const q = String(question || "").toLowerCase();
+  const tokens = q.split(/[\s၊။၊/()]+/).filter(x => x.length >= 2);
+  const rows = [];
+
+  // စိတ်ဒေတာ (T) ထဲမှ သက်ဆိုင်ရာစိတ်များကို ရွေးထုတ်သည်။
+  if (typeof T !== "undefined" && Array.isArray(T)) {
+    const scored = T.map(item => {
+      const fields = [
+        item.g, item.n, item.s, item.pl, item.j, item.ve,
+        ...(item.hetu || []), ...(item.dv || []), ...(item.kc || []),
+        ...(item.ar || []), item.an,
+        ...(item.ce || []).flatMap(group => [group[0], ...(group[1] || [])])
+      ].filter(Boolean).join(" ").toLowerCase();
+      const score = tokens.reduce((sum, token) => sum + (fields.includes(token) ? 1 : 0), 0);
+      return { item, score };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 12);
+
+    for (const { item } of scored) {
+      rows.push([
+        `စိတ်အုပ်စု: ${item.g || ""}`,
+        `စိတ်အမည်: ${item.n || ""}`,
+        `ဖော်ပြချက်: ${item.s || ""}`,
+        `ဇာတိ: ${item.j || ""}`,
+        `ဝေဒနာ: ${item.ve || ""}`,
+        `ဟေတု: ${(item.hetu || []).join("၊ ")}`,
+        `စေတသိက်: ${(item.ce || []).map(g => `${g[0]} — ${(g[1] || []).join("၊ ")}`).join(" | ")}`,
+        `ဒွါရ: ${(item.dv || []).join("၊ ")}`,
+        `ဝီထိ/ကိစ္စ: ${(item.kc || []).join("၊ ")}`,
+        `အာရုံ: ${(item.ar || []).join("၊ ")}`,
+        `အာရုံဖော်ပြချက်: ${item.an || ""}`
+      ].join("\n"));
+    }
+  }
+
+  // အဘိဓမ္မာအဘိဓာန် (GL) ထဲမှ သက်ဆိုင်ရာအဓိပ္ပာယ်များကို ရွေးထုတ်သည်။
+  if (typeof GL !== "undefined" && Array.isArray(GL)) {
+    const matches = GL.map(item => {
+      const text = `${item[0] || ""} ${item[1] || ""} ${item[2] || ""}`.toLowerCase();
+      const score = tokens.reduce((sum, token) => sum + (text.includes(token) ? 1 : 0), 0);
+      return { item, score };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
+
+    for (const { item } of matches) {
+      rows.push(`အဘိဓာန် — ${item[0]} (${item[1]}): ${String(item[2] || "").slice(0, 900)}`);
+    }
+  }
+
+  // External JSON dictionary ရှိပါက ထိုထဲမှလည်း သက်ဆိုင်ရာအချက်အလက်များကို ထည့်သည်။
+  if (typeof EXTERNAL_DICT_ITEMS !== "undefined" && Array.isArray(EXTERNAL_DICT_ITEMS)) {
+    const matches = EXTERNAL_DICT_ITEMS.map(item => {
+      const text = `${item.word || ""} ${item.meaning || ""}`.toLowerCase();
+      const score = tokens.reduce((sum, token) => sum + (text.includes(token) ? 1 : 0), 0);
+      return { item, score };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
+
+    for (const { item } of matches) {
+      rows.push(`ပြင်ပအဘိဓာန်ဒေတာ — ${item.word || ""}: ${String(item.meaning || "").slice(0, 700)}`);
+    }
+  }
+
+  return rows.join("\n\n").slice(0, 16000) || "မေးခွန်းနှင့် တိုက်ရိုက်ကိုက်ညီသော App ဒေတာကို မတွေ့ပါ။";
+}
+
+// Worker Proxy သို့သာ မေးခွန်းနှင့် App ဒေတာကို ပို့သည်။ Browser ထဲတွင် API Key မသိမ်းပါ။
+async function askAbhiAi(promptText) {
+  if (!API_CONFIG.aiProxyUrl || API_CONFIG.aiProxyUrl.includes("YOUR-ABHIDHAMMA-WORKER")) {
+    throw new Error("Worker URL ကို API_CONFIG.aiProxyUrl ထဲတွင် အရင်ထည့်ပေးပါ။");
+  }
+
+  const context = buildAbhiContext(promptText);
+  const res = await fetchJsonWithTimeout(API_CONFIG.aiProxyUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: promptText, context })
+  }, 60000);
+
+  if (res.error) throw new Error(res.error);
+  return {
+    reply: res.reply || res.text || "အဖြေ ပြန်မရရှိပါ။",
+    sources: Array.isArray(res.sources) ? res.sources : [],
+    searchQueries: Array.isArray(res.searchQueries) ? res.searchQueries : []
+  };
+}
+function aiHome() {
+  return `
+<div class="box">
+  <h3>AI အဘိဓမ္မာ မေး/ဖြေ</h3>
+  <textarea id="aiPromptInput" class="fm" rows="3" placeholder="အဘိဓမ္မာနှင့်ပတ်သက်၍ မေးလိုသည်ကို ရေးပါ..."></textarea>
+  <button id="getAiBtn" class="chip on" type="button" style="margin-top: 8px;">မေးခွန်းမေးရန်</button>
+  <div id="aiOutput" class="note" style="margin-top: 10px; white-space: pre-line;"></div>
+  <div id="aiSources" class="note" style="margin-top: 6px;"></div>
+  <div class="note">အဖြေများသည် App ထဲရှိ သက်ဆိုင်ရာဒေတာနှင့် အခြားရင်းမြစ်များမှ ဖြစ်သည်။</div>
+</div>`;
+  }
+// ရင်းမြစ်များကို လုံခြုံစွာ လင့်ခ်အဖြစ်ပြသခြင်း
+function renderAiSources(sources, searchQueries) {
+  const box = document.getElementById("aiSources");
+  if (!box) return;
+  box.replaceChildren();
+
+  const validSources = (sources || []).map(source => {
+    if (typeof source === "string") {
+      return { title: source, url: source };
+    }
+    return {
+      title: source.title || source.name || source.label || source.url || source.uri || "ရင်းမြစ်",
+      url: source.url || source.uri || source.link || source.href || ""
+    };
+  }).filter(source => {
+    try {
+      const u = new URL(source.url);
+      return u.protocol === "https:" || u.protocol === "http:";
+    } catch (_) {
+      return false;
+    }
+  });
+
+  if (validSources.length) {
+    const heading = document.createElement("strong");
+    heading.textContent = "ကိုးကားရင်းမြစ်များ";
+    box.appendChild(heading);
+
+    const list = document.createElement("ol");
+    list.style.paddingLeft = "22px";
+    for (const source of validSources) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = source.url;
+      a.textContent = source.title;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.color = "var(--ac)";
+      a.style.wordBreak = "break-word";
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+    box.appendChild(list);
+  } else {
+    const note = document.createElement("div");
+    note.textContent = "ဖော်ပြနိုင်သော ရင်းမြစ်လင့်ခ် မရရှိပါ။";
+    box.appendChild(note);
+  }
+
+  if (searchQueries && searchQueries.length) {
+    const qTitle = document.createElement("div");
+    qTitle.style.marginTop = "8px";
+    qTitle.style.fontWeight = "600";
+    qTitle.textContent = "ရှာဖွေခဲ့သော စကားလုံးများ";
+    box.appendChild(qTitle);
+
+    const qText = document.createElement("div");
+    qText.textContent = searchQueries.join(" · ");
+    box.appendChild(qText);
+  }
+}
+
+// AI ခလုတ်သည် render() ဖြင့် အသစ်တည်ဆောက်သောကြောင့် delegated click handler မှ ခေါ်ရန်
+async function handleAiAsk(button) {
+  const promptEl = document.getElementById("aiPromptInput");
+  const output = document.getElementById("aiOutput");
+  const sourcesBox = document.getElementById("aiSources");
+  const question = (promptEl?.value || "").trim();
+
+  if (!output) return;
+  if (!question) {
+    output.innerText = "မေးခွန်းတစ်ခု အရင်ရေးပေးပါ။";
+    promptEl?.focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "အဖြေရှာနေသည်...";
+  output.innerText = "ခဏစောင့်ပေးပါ။";
+
+  try {
+    if (sourcesBox) sourcesBox.replaceChildren();
+    const result = await askAbhiAi(question);
+    output.innerText = result.reply.replace(
+      /မှတ်ချက်\s*[—–-]\s*Google Search quota ပြည့်နေသဖြင့် ဤအဖြေကို App ဒေတာအပေါ်သာ အခြေခံထားပါသည်။\s*/g,
+      ""
+    );
+    renderAiSources(result.sources, result.searchQueries);
+  } catch (error) {
+    output.innerText = "AI ချိတ်ဆက်မရပါ။\\n" + (error?.message || "အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည်။");
+  } finally {
+    button.disabled = false;
+    button.textContent = "မေးခွန်းမေးရန်";
+  }
+}
+
+// App စတင်ချိန်မှာ background sync ခေါ်ရန်
+window.addEventListener("DOMContentLoaded", () => {
+  syncDictionaryFromApi();
+  syncExamBankFromApi();
+});
+
+
 </script>
 </body>
 </html>
