@@ -489,6 +489,7 @@ textarea.fm{min-height:120px;resize:vertical;line-height:1.7}
   <h1>🪷 အဘိဓမ္မာ လေ့ကျင့်ခန်း</h1>
   <p> </p>
 </header>
+
 <div id="app"></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -1158,13 +1159,23 @@ const progLine = () => {
   return `<div class="note">မှတ်ထားချက် - မှန်ပြီး ${m} · ပြန်ကျက်ရန် ${w} <button class="chip" data-rs="1" style="margin-left:6px">ရှင်းမည်</button></div>`;
 };
 function studyHome() {
+  // ကျက်နေသည့် ခေါင်းစဉ်အလိုက် ရှင်းလင်းချက် အခန်းနံပါတ် ချိတ်ဆက်ပေးခြင်း
+  const chapMap = { citta: 0, cet: 1, vithi: 3, rupa: 5, basic: 6 };
+  const targetChap = chapMap[ST.d] ?? 0;
+
   const q = ST.q || (ST.q = nextQ(ST.d));
   if (ST.m == "card") {
     let h = `<div class="chips">${[["citta", "စိတ်"], ["cet", "စေတသိက်"], ["vithi", "ဝီထိ"], ["rupa", "ရုပ်"], ["basic", "အခြေခံ အုပ်စုများ"]].map(([k, n]) => `<button class="chip ${ST.d == k ? "on" : ""}" data-sd="${k}">${n}</button>`).join("")}</div>` +
       `<div class="seg" style="margin:10px 0"><button data-sm="card" aria-pressed="true">ကျက်ရန်</button><button data-sm="quiz" aria-pressed="false">စမ်းဖြေရန်</button></div>` +
       `<div class="note">မှန်ကန်/မှတ်မိ ${bm(ST.s)} / ${bm(ST.t)}</div>${progLine()}`;
     h += `<button class="it" style="min-height:160px;text-align:center;padding:24px" data-sf="1"><b>${q.q}</b>${ST.f ? `<div class="note" style="margin-top:12px">အဖြေ</div><div style="font-weight:700;margin-top:4px">${q.a}</div>` : `<small style="margin-top:12px;display:block">နှိပ်၍ အဖြေကြည့်ပါ</small>`}</button>`;
-    if (ST.f) h += `<div class="chips" style="justify-content:center;margin-top:10px"><button class="chip" data-sn="0">ပြန်ကျက်ရန်</button><button class="chip on" data-sn="1">မှတ်မိပြီ</button></div>`;
+    if (ST.f) {
+      h += `<div class="chips" style="justify-content:center;margin-top:10px">` +
+           `<button class="chip" data-sn="0">ပြန်ကျက်ရန်</button>` +
+           `<button class="chip on" data-sn="1">မှတ်မိပြီ</button>` +
+           `<button class="chip" data-t="exp" onclick="expChapIdx=${targetChap}">📖 ရှင်းလင်းချက်</button>` +
+           `</div>`;
+    }
     return h;
   }
   const topicLabel = { citta: "စိတ်", cet: "စေတသိက်", rupa: "ရုပ်", vithi: "ဝီထိ", basic: "အခြေခံ အုပ်စုများ" }[ST.d] || "";
@@ -1178,7 +1189,10 @@ function studyHome() {
         const ok = o == q.a;
         return `<button class="it" data-so="${i}" ${dn ? "disabled" : ""} style="font-size:1rem;font-weight:400;line-height:1.75;${dn && ok ? "border-left-color:#1F7A5C;font-weight:700;background:var(--tint)" : dn && i == q.g ? "border-left-color:#B3342B" : ""}">${dn ? (ok ? "✓ " : i == q.g ? "✗ " : "") : ""}${o}</button>`;
       }).join("") +
-      (dn ? `<button class="chip on" data-sn="x" style="margin-top:10px">ရှေ့ဆက်မည်</button>` : "") +
+      (dn ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">` +
+            `<button class="chip on" data-sn="x">ရှေ့ဆက်မည်</button>` +
+            `<button class="chip" data-t="exp" onclick="expChapIdx=${targetChap}">📖 ရှင်းလင်းချက် ဖတ်ရန်</button>` +
+            `</div>` : "") +
     `</div>`;
 }
 
@@ -3273,11 +3287,12 @@ function render() {
   const s = st[st.length - 1];
   let h = "";
   if (!s) {
-        h = sysBar() + `<div class="seg">` +
+    h = sysBar() + `<div class="seg">` +
       `<button data-t="list" aria-pressed="${tab == "list"}">စိတ်စာရင်း</button>` +
       `<button data-t="flt" aria-pressed="${tab == "flt"}">ခေါင်းစဉ်ဖြင့် ရှာရန်</button>` +
       `<button data-t="vithi" aria-pressed="${tab == "vithi"}">ဝီထိ</button>` +
       `<button data-t="rupa" aria-pressed="${tab == "rupa"}">ရုပ် ၂၈</button>` +
+      `<button data-t="exp" aria-pressed="${tab == "exp"}">ရှင်းလင်းချက်</button>` +
       `<button data-t="tbl" aria-pressed="${tab == "tbl"}">ဇယား</button>` +
       `<button data-t="ai" aria-pressed="${tab == "ai"}">AI</button>` +
       `<button data-t="gl" aria-pressed="${tab == "gl"}">အဓိပ္ပါယ်</button>` +
@@ -3285,7 +3300,10 @@ function render() {
       `<button data-t="exam" aria-pressed="${tab == "exam"}">မေးခွန်း</button>` +
       `<button data-t="mine" aria-pressed="${tab == "mine"}">ကိုယ်ပိုင်</button>` +
       `</div>`;
-    if (tab == "ai") h += aiHome();
+
+    // အောက်နားတွင် tab == "exp" ဖြစ်လျှင် ရှင်းလင်းချက် ပြရန် ထည့်ပါ
+    if (tab == "exp") h += renderSangahaBox();
+    else if (tab == "ai") h += aiHome();
     else if (tab == "gl") h += glHome();
     else if (tab == "mine") h += mineHome();
     else if (tab == "study") h += studyHome();
@@ -4175,6 +4193,86 @@ window.addEventListener("DOMContentLoaded", () => {
   syncExamBankFromApi();
 });
 
+// ၁။ အရန်သိမ်းထားသော ဒေတာ (အင်တာနက်မရှိချိန် သို့မဟုတ် JSON မတင်ရသေးချိန်တွင် ပြရန်)
+const SANGAHA_DATA = [
+  {
+    chapter_number: "၁",
+    myanmar_title: "စိတ်ပိုင်း",
+    pali_title: "စိတ္တပရိစ္ဆေဒ",
+    overview: "အာရုံကို သိတတ်သော သဘောတရား (စိတ် ၈၉ ပါး / ၁၂၁ ပါး) တို့ကို ဘုံအလိုက်၊ ဇာတ်အလိုက် ခွဲခြမ်းစိတ်ဖြာ ပြဆိုသော အပိုင်းဖြစ်သည်။",
+    topics: [
+      { topic_title: "ကာမာဝစရစိတ် (၅၄) ပါး", explanation: "ကာမဘုံ၌ အဖြစ်များသော စိတ်များဖြစ်သည်။ အကုသိုလ်စိတ် (၁၂) ပါး၊ အဟိတ်စိတ် (၁၈) ပါး နှင့် ကာမသောဘဏစိတ် (၂၄) ပါးတို့ ပါဝင်သည်။" },
+      { topic_title: "မဟဂ္ဂုတ်စိတ် (၂၇) ပါး", explanation: "ဈာန်ရပုဂ္ဂိုလ်များ၏ စိတ်များဖြစ်သည်။ ရူပါဝစရစိတ် (၁၅) ပါး နှင့် အရူပါဝစရစိတ် (၁၂) ပါးတို့ ပါဝင်သည်။" },
+      { topic_title: "လောကုတ္တရာစိတ် (၈ / ၄၀) ပါး", explanation: "နိဗ္ဗာန်ကို အာရုံပြုသော မဂ်စိတ် (၄) ပါး နှင့် ဖိုလ်စိတ် (၄) ပါး (ဈာန်အပြားဖြင့် ၄၀) တို့ ဖြစ်သည်။" }
+    ]
+  }
+];
+
+// ၂။ GitHub ပေါ်ရှိ JSON ဖိုင် URL လိပ်စာ (သင်တင်ထားသော ဖိုင်အမည်အတိုင်း ထားပါ)
+const SANGAHA_JSON_URL = "./abhidhammattha_sangaha_chapters.json";
+
+let LIVE_SANGAHA_DATA = [...SANGAHA_DATA];
+let isJsonLoaded = false;
+let expChapIdx = 0;
+
+// ၃။ URL မှ JSON ဖိုင်ကို အလိုအလျောက် လှမ်းယူခြင်း
+fetch(SANGAHA_JSON_URL)
+  .then(res => {
+    if (!res.ok) throw new Error("JSON ဖိုင် ရှာမတွေ့ပါ");
+    return res.json();
+  })
+  .then(data => {
+    if (data && Array.isArray(data.chapters)) {
+      LIVE_SANGAHA_DATA = data.chapters;
+      isJsonLoaded = true;
+      if (typeof tab !== "undefined" && tab === "exp") {
+        render(); // ရှင်းလင်းချက် စာမျက်နှာ ဖွင့်ထားပါက ချက်ချင်း အသစ်ပြောင်းပြမည်
+      }
+    }
+  })
+  .catch(() => {
+    console.log("Using offline fallback data");
+  });
+
+function setExpChap(val) {
+  expChapIdx = Number(val);
+  render();
+}
+
+function renderSangahaBox() {
+  const chap = LIVE_SANGAHA_DATA[expChapIdx] || LIVE_SANGAHA_DATA[0];
+  
+  let opts = LIVE_SANGAHA_DATA.map((c, i) => 
+    `<option value="${i}" ${i === expChapIdx ? "selected" : ""}>အခန်း (${c.chapter_number}) - ${c.myanmar_title} (${c.pali_title})</option>`
+  ).join("");
+
+  let topics = (chap.topics || []).map(t => `
+    <details class="ce-group">
+      <summary style="padding:4px 2px; font-size:0.92rem;">${t.topic_title}</summary>
+      <div class="note" style="color:var(--ink); font-size:0.9rem; white-space:pre-line; padding-top:6px; border-top:1px dashed var(--ln);">${t.explanation}</div>
+    </details>
+  `).join("");
+
+  return `
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="note" style="margin:0;">သင်္ဂြိုဟ် (၉) ပိုင်း ရှင်းလင်းချက်</span>
+        <span class="bdg" style="font-size:0.72rem;">${isJsonLoaded ? "Online" : "Offline Data"}</span>
+      </div>
+      <select class="fm" onchange="setExpChap(this.value)">${opts}</select>
+      <div class="citta-main-group" style="margin-top:10px;">
+        <div class="citta-main-title" style="color:var(--gold);">
+          <span>${chap.myanmar_title}</span>
+          <span class="bdg">${chap.pali_title}</span>
+        </div>
+        <p class="sub" style="margin:0 0 10px 0; color:var(--ink);">
+          <strong>အနှစ်ချုပ်-</strong> ${chap.overview}
+        </p>
+        ${topics}
+      </div>
+    </div>
+  `;
+}
 
 </script>
 </body>
